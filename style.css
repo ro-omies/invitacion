@@ -1,0 +1,539 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'VT323', monospace;
+    overflow: hidden;
+    background: #0f1828;
+    position: relative;
+}
+
+/* Rayitos animados */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+        radial-gradient(circle, #39ff87 2px, transparent 2px),
+        radial-gradient(circle, #39ff87 1.5px, transparent 1.5px),
+        radial-gradient(circle, #39ff87 1px, transparent 1px),
+        radial-gradient(circle, #39ff87 2px, transparent 2px),
+        radial-gradient(circle, #39ff87 1.2px, transparent 1.2px);
+    background-size:
+        120px 120px,
+        80px 80px,
+        100px 100px,
+        60px 60px,
+        90px 90px;
+    background-position:
+        10px 20px,
+        50px 30px,
+        80px 70px,
+        20px 90px,
+        60px 40px;
+    opacity: 0.2;
+    animation: lightning 4s linear infinite;
+    pointer-events: none;
+}
+
+/* Animación de rayitos parpadeantes aleatoria */
+@keyframes lightning {
+    0% { opacity: 0.15; }
+    10% { opacity: 0.6; }
+    20% { opacity: 0.2; }
+    30% { opacity: 0.5; }
+    40% { opacity: 0.15; }
+    50% { opacity: 0.65; }
+    60% { opacity: 0.25; }
+    70% { opacity: 0.6; }
+    80% { opacity: 0.2; }
+    90% { opacity: 0.55; }
+    100% { opacity: 0.15; }
+}
+
+/* Fondo pixel BNHA */
+.scene {
+    width: 100%;
+    height: 100vh;
+    background: url('bg-hero-pixel.png') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Pantallas */
+.hidden { display: none; }
+
+.start-screen,
+.dialogue,
+.final-screen {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+/* Título */
+.title-plus-ultra {
+    font-size: 42px;
+    color: #FFD447;
+    text-shadow: 4px 4px #144d2a;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 24px;
+    color: #e3ffe3;
+    margin-bottom: 20px;
+}
+
+/* Botones */
+button {
+    background: #2FA64A;
+    font-family: 'VT323', monospace;
+    border: 4px solid #1E7E34;
+    color: #fff;
+    padding: 12px 28px;
+    font-size: 26px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.15s;
+    box-shadow: 3px 3px #0a2f18;
+}
+
+button:hover {
+    background: #1E7E34;
+    transform: scale(1.05);
+}
+
+/* Estilos para enlaces tipo botón */
+a.choice {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background: #2FA64A;
+    font-family: 'VT323', monospace;
+    border: 4px solid #1E7E34;
+    color: #fff;
+    padding: 12px 28px;
+    font-size: 26px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.15s;
+    box-shadow: 3px 3px #0a2f18;
+}
+
+a.choice:hover {
+    background: #1E7E34;
+    transform: scale(1.05);
+}
+
+/* Burbuja estilo RPG al hacer hover */
+.deku-bubble, .deku-bubble1 {
+    position: relative;
+}
+
+/* Aquí aparece la frase */
+.deku-bubble::after {
+    content: "¡PLUS ULTRA! Yo… yo puedo con esto… creo 😳⚡"; /* Cambia la frase si quieres */
+    position: absolute;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(33, 145, 66, 0.92);
+    border: 4px solid #14602e;
+    padding: 10px 14px;
+    font-size: 22px;
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 3px 3px #0a2f18;
+    width: max-content;
+    max-width: 240px;
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease-in-out;
+}
+
+.deku-bubble1::after {
+    content: "Yo… yo me he sonrojado 😳⚡"; /* Cambia la frase si quieres */
+    position: absolute;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(33, 145, 66, 0.92);
+    border: 4px solid #14602e;
+    padding: 10px 14px;
+    font-size: 22px;
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 3px 3px #0a2f18;
+    width: max-content;
+    max-width: 240px;
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease-in-out;
+}
+
+/* Flechita de la burbuja */
+.deku-bubble::before, .deku-bubble1::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: transparent transparent #14602e transparent;
+
+    opacity: 0;
+    transition: opacity 0.18s;
+}
+
+/* Mostrar cuando hay hover */
+.deku-bubble:hover::after,
+.deku-bubble:hover::before {
+    opacity: 1;
+}
+
+/* Mostrar cuando hay hover */
+.deku-bubble1:hover::after,
+.deku-bubble1:hover::before {
+    opacity: 1;
+}
+
+
+/* Personaje Deku */
+.character {
+    width: 200px;
+    height: 200px;
+    background-image: url('deku-pixel.png');
+    background-size: cover;
+    margin: 0 auto 20px auto;
+    position: relative;
+
+    /* Animaciones combinadas */
+    animation: softFloat 2.2s ease-in-out infinite,
+               softAura 3s ease-in-out infinite;
+}
+
+/* Leve flotación heroica */
+@keyframes softFloat {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+}
+
+/* Aura verde suave, estilo Full Cowling pero delicado */
+@keyframes softAura {
+    0%   { filter: drop-shadow(0 0 0px #39ff87); opacity: 1; }
+    50%  { filter: drop-shadow(0 0 6px #39ff87); opacity: 0.92; }
+    100% { filter: drop-shadow(0 0 0px #39ff87); opacity: 1; }
+}
+
+
+
+/* Caja diálogo RPG */
+.dialogue-box {
+    width: 100%;
+    background: rgba(33, 145, 66, 0.92);
+    border: 5px solid #14602e;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 4px 4px #0a2f18;
+}
+
+.dialogue-box p {
+    font-size: 28px;
+    color: #fff;
+    line-height: 1.4;
+}
+
+/* Botón siguiente */
+.next-btn {
+    margin-top: 20px;
+}
+
+/* Final */
+.hero-text {
+    font-size: 34px;
+    color: #FFD447;
+    text-shadow: 4px 4px #144d2a;
+    margin-bottom: 25px;
+}
+
+.choice {
+    margin: 15px auto;
+    width: 240px;
+}
+
+
+/* Fondo semi-transparente */
+.hidden {
+    display: none !important;
+}
+
+#customMessageBox {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 24, 40, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Caja principal */
+.message-box {
+    background: rgba(33, 145, 66, 0.95);
+    border: 5px solid #14602e;
+    padding: 30px 25px; /* Más espacio interno */
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 4px 4px #0a2f18;
+    text-align: center;
+
+    /* Flex para centrar verticalmente elementos */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Separación entre elementos */
+}
+
+/* Título */
+.message-box h3 {
+    font-family: 'VT323', monospace;
+    font-style: light;
+    font-size: 26px;
+    color: #ffffff;
+    margin: 0; /* Quitamos margin bottom, usamos gap */
+    text-align: center;
+}
+
+/* Textarea estilo RPG */
+.message-box textarea {
+    width: 100%;
+    height: 100px;
+    padding: 12px; /* Espacio interno */
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    border: 3px solid #1E7E34;
+    border-radius: 8px;
+    background: #acf5bd;
+    color: #0f1828;
+    resize: none;
+    box-sizing: border-box; /* importante para que padding no sobresalga */
+}
+
+/* Botones dentro de la cajita */
+.message-box .buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* centrado horizontal */
+    gap: 15px; /* separación entre botones */
+}
+
+/* Botones */
+.message-box button {
+    flex: 1; /* se distribuyen equitativamente */
+    background: #a62f2f;
+    border: 4px solid #7e1e1e;
+    color: #fff;
+    padding: 10px 0;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.15s;
+    box-shadow: 3px 3px #0a2f18;
+}
+
+.message-box button:hover {
+    background: #7e1e1e;
+    transform: scale(1.05);
+}
+
+
+/* ========================== */
+/*      RESPONSIVE            */
+/* ========================== */
+
+/* Pantallas medianas */
+@media (max-width: 768px) {
+    .title-plus-ultra { 
+        font-size: 32px; 
+        margin: 0 auto 10px auto;
+        text-align: center;
+    }
+    .subtitle { 
+        font-size: 20px; 
+        margin: 0 auto 15px auto;
+        text-align: center;
+    }
+    .hero-text { 
+        font-size: 28px; 
+        margin: 0 auto 20px auto;
+        text-align: center;
+    }
+
+    button, a.choice { 
+        font-size: 20px; 
+        padding: 10px 20px; 
+        margin: 10px auto; 
+        display: block;
+        text-align: center;
+        max-width: 90%;
+        box-sizing: border-box;
+    }
+
+    .dialogue-box { 
+        width: 95%; 
+        max-width: 500px; 
+        margin: 0 auto; 
+        padding: 20px; 
+        box-sizing: border-box;
+        text-align: center;
+    }
+    .dialogue-box p { 
+        font-size: 22px; 
+        text-align: center;
+        word-wrap: break-word;
+    }
+
+    .character { 
+        width: 160px; 
+        height: 160px; 
+        margin: 0 auto 20px auto;
+        display: block;
+    }
+
+    .deku-bubble::after, .deku-bubble1::after { 
+        font-size: 18px; 
+        max-width: 180px; 
+        top: -60px; 
+        left: 50%;
+        transform: translateX(-50%);
+        word-wrap: break-word;
+    }
+    .deku-bubble::before, .deku-bubble1::before { 
+        top: -12px; 
+        border-width: 6px; 
+    }
+
+    .message-box { 
+        max-width: 90%; 
+        padding: 18px; 
+        gap: 12px; 
+        margin: 0 auto; 
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .message-box h3 { font-size: 22px; text-align: center; }
+    .message-box textarea { 
+        font-size: 16px; 
+        padding: 8px; 
+        min-height: 60px; 
+        width: 100%; 
+        max-width: 100%;
+        box-sizing: border-box; 
+        word-wrap: break-word;
+    }
+    .message-box button { font-size: 18px; padding: 8px 0; flex: 1; max-width: 48%; }
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 480px) {
+    .title-plus-ultra { 
+        font-size: 28px; 
+        margin: 0 auto 8px auto;
+        text-align: center;
+    }
+    .subtitle { 
+        font-size: 18px; 
+        margin: 0 auto 12px auto;
+        text-align: center;
+    }
+    .hero-text { 
+        font-size: 24px; 
+        margin: 0 auto 15px auto;
+        text-align: center;
+    }
+
+    button, a.choice { 
+        font-size: 18px; 
+        padding: 8px 16px; 
+        margin: 8px auto; 
+        display: block;
+        text-align: center;
+        max-width: 95%;
+        box-sizing: border-box;
+    }
+
+    .dialogue-box { 
+        width: 95%; 
+        max-width: 400px; 
+        margin: 0 auto; 
+        padding: 15px; 
+        box-sizing: border-box;
+        text-align: center;
+    }
+    .dialogue-box p { 
+        font-size: 18px; 
+        text-align: center;
+        word-wrap: break-word;
+    }
+
+    .character { 
+        width: 140px; 
+        height: 140px; 
+        margin: 0 auto 15px auto;
+        display: block;
+    }
+
+    .deku-bubble::after, .deku-bubble1::after { 
+        font-size: 16px; 
+        max-width: 160px; 
+        top: -50px; 
+        left: 50%;
+        transform: translateX(-50%);
+        word-wrap: break-word;
+    }
+    .deku-bubble::before, .deku-bubble1::before { 
+        top: -10px; 
+        border-width: 5px; 
+    }
+
+    .message-box { 
+        max-width: 95%; 
+        padding: 15px; 
+        gap: 10px; 
+        margin: 0 auto; 
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .message-box h3 { font-size: 20px; text-align: center; }
+    .message-box textarea { 
+        font-size: 14px; 
+        padding: 6px; 
+        min-height: 50px; 
+        width: 100%; 
+        max-width: 100%;
+        box-sizing: border-box; 
+        word-wrap: break-word;
+    }
+    .message-box button { font-size: 16px; padding: 6px 0; flex: 1; max-width: 48%; }
+}

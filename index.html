@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Especial 💚</title>
+
+    <!-- ICONOS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scene">
+
+    <!-- Pantalla START -->
+    
+    <div class="start-screen" id="start">
+        <div class="character"></div>
+        <h1 class="title-plus-ultra"><i class="fa-solid fa-bolt"></i> PLUS ULTRA <i class="fa-solid fa-bolt"></i></h1>
+        <p class="subtitle">Pulsa para comenzar tu misión</p>
+        <button id="startBtn">Iniciar <i class="fa-solid fa-play"></i></button>
+    </div>
+
+    <!-- Diálogo -->
+    <div class="dialogue hidden" id="dialogue">
+        <div class="character"></div>
+
+        <div class="dialogue-box">
+            <p id="dialogueText"></p>
+        </div>
+
+        <button id="nextBtn" class="next-btn">
+            Siguiente <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- Final -->
+    
+    <div class="final-screen hidden" id="final">
+        <div class="character"></div>
+        <h2 class="hero-text">
+            ¿Aceptas esta misión conmigo? <i class="fa-solid fa-heart"></i>
+        </h2>
+
+        <a class="choice deku-bubble" href="https://wa.me/5353850111?" target="_blank">
+            Sí <i class="fa-solid fa-check"></i>
+        </a>
+        
+        <a class="choice deku-bubble1" href="https://wa.me/5353850111?" target="_blank">
+            ¡Sí, Heroína! <i class="fa-solid fa-star"></i>
+        </a>
+    </div>
+
+    <!-- Cajita de mensaje personalizada -->
+<div id="customMessageBox" class="hidden">
+    <div class="message-box">
+        <h3>Escribe tu mensaje creativo 💚</h3>
+        <textarea id="userMessage" placeholder="Tu mensaje aquí..."></textarea>
+        <div class="buttons">
+            <button id="sendMessage">Enviar <i class="fa-solid fa-paper-plane"></i></button>
+            <button id="cancelMessage">Cancelar <i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+</div>
+
+
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
